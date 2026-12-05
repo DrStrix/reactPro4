@@ -1,0 +1,12 @@
+.filterButtonsWrapper {
+	display: flex;
+	margin-bottom: 1rem;
+}
+
+.filterButtonsWrapper > * {
+	margin-right: 10px;
+}
+
+.tasks {
+
+}
