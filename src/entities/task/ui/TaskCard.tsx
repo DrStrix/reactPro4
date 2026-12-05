@@ -1,3 +1,4 @@
+import React from 'react';
 import type { Task } from '../model/types';
 import styles from './TaskCard.module.css';
 
@@ -6,7 +7,7 @@ type Props = {
 	onRemove: (id: string) => void;
 }
 
-export function TaskCard({ task, onRemove }: Props) {
+export const TaskCard = React.memo(function ({ task, onRemove }: Props) {
 	return (
 		<div className={styles.task}>
 			<p>№ {task.id}</p>
@@ -21,4 +22,4 @@ export function TaskCard({ task, onRemove }: Props) {
 			</p>
 		</div>
 	);
-}
+})
