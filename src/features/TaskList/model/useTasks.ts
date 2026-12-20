@@ -1,19 +1,20 @@
+import { useGetTasksQuery } from "entities/task";
 import type { Task } from "entities/task/model/types";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 export type Filter = 'all' | 'completed' | 'incompleted';
 
-const initialTasks: Task[] = Array.from({ length: 1000 }, (_, idx) => {
-	const num = idx + 1;
-	return {
-		id: String(num),
-		title: `Задача ${num}`,
-		completed: num % 3 !== 0,
-	};
-});
+export function useTasks() {
 
-export function useTasks(initial: Task[] = initialTasks) {
-	const [allTasks, setAllTasks] = useState<Task[]>(initial);
+	const { data, isLoading, error } = useGetTasksQuery();
+
+	const [allTasks, setAllTasks] = useState<Task[]>([]);
+
+	useEffect(() => {
+		if (data) {
+			setAllTasks([...data]);
+		}
+	}, [data]);
 
 	const [filter, setFilter] = useState<Filter>('all');
 
@@ -30,9 +31,11 @@ export function useTasks(initial: Task[] = initialTasks) {
 	}, []);
 
 	return {
-		tasks,
+		tasks: tasks || [],
 		filter,
 		setFilter,
 		removeTask,
+		isLoading,
+		error,
 	}
 }
