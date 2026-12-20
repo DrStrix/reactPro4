@@ -1,0 +1,13 @@
+.filterButton {
+	padding: 4px 8px;
+	background: #F4FCFC;
+	border: 1px solid #0000FC;
+	border-radius: 8px;
+}
+
+.filterButton[disabled] {
+	cursor: not-allowed;
+	background-color: #F40000;
+	color: #F4FCFC;
+	border: 1px solid #F40000;
+}
